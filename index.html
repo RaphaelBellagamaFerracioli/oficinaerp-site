@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Refecta Oficina: sistema de gestão para oficina mecânica</title>
-<meta name="claude:search" content="Site de uma página da Refecta Oficina, sistema de gestão para oficinas mecânicas e auto elétricas: ordem de serviço, estoque, financeiro e nota fiscal de serviço. Fundo azul-marinho e laranja, com engrenagens animadas e botões para chamar no WhatsApp e marcar uma demonstração online. Landing page de software para oficina.">
+<meta name="claude:search" content="Site de uma página da Refecta Oficina, sistema de gestão para oficinas mecânicas e auto elétricas: ordem de serviço, estoque, financeiro e nota fiscal de serviço. Fundo azul-marinho e laranja, com engrenagens animadas, uma jornada do carro em cinco etapas, perguntas frequentes e um formulário que monta a mensagem para chamar no WhatsApp e marcar uma demonstração online. Landing page de software para oficina.">
 <meta name="description" content="Sistema de gestão para oficina mecânica feito em Campinas: ordem de serviço, estoque, financeiro e NFS-e pronta para a reforma tributária de 2027. 3 primeiros meses grátis.">
 <meta name="theme-color" content="#0e2038">
 <meta property="og:type" content="website">
@@ -141,6 +141,69 @@ footer a{color:#c9d4e2}
 footer .sp{margin-left:auto}
 @media(max-width:600px){footer .sp{margin-left:0}}
 
+/* dores */
+.pain{background:#fff;padding-bottom:40px}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.pi{border-radius:14px;padding:22px 22px 20px;background:var(--soft);border:1px solid var(--line);position:relative;overflow:hidden}
+.pi s{display:block;text-decoration:none;color:var(--mute);font-size:15.5px;position:relative;width:fit-content}
+.pi s::after{content:"";position:absolute;left:0;top:55%;height:2px;width:0;background:var(--or2);transition:width .6s .35s ease}
+.pi.in s::after{width:100%}
+.pi b{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:16px;color:var(--navy);opacity:0;transform:translateX(-10px);transition:opacity .5s .9s,transform .5s .9s}
+.pi.in b{opacity:1;transform:none}
+.pi b::before{content:"→";color:var(--or2);font-weight:800}
+@media(max-width:900px){.pains{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.pains{grid-template-columns:minmax(0,1fr)}}
+
+/* jornada */
+.trip{background:var(--navy);color:#fff;overflow:hidden}
+.trip .kicker{color:var(--or)}
+.trip .intro{color:#c9d4e2}
+.road{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;counter-reset:r}
+.road::before,.road::after{content:"";position:absolute;left:6%;right:6%;top:27px;height:4px;border-radius:2px;background:#ffffff1f}
+.road::after{background:var(--or);right:auto;width:0;transition:width 2.2s ease .2s}
+.road.in::after{width:88%}
+.road li{position:relative;z-index:1;text-align:center;padding:0 4px}
+.road .dot{width:58px;height:58px;margin:0 auto 16px;border-radius:50%;background:var(--navy2);border:3px solid #ffffff2e;display:grid;place-items:center;transition:background .4s,border-color .4s,transform .4s}
+.road .dot svg{width:26px;height:26px;stroke:#c9d4e2;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.road.in li .dot{background:var(--or);border-color:var(--or);transform:scale(1.06)}
+.road.in li .dot svg{stroke:var(--navy)}
+.road li:nth-child(1) .dot{transition-delay:.2s}.road li:nth-child(2) .dot{transition-delay:.7s}.road li:nth-child(3) .dot{transition-delay:1.2s}.road li:nth-child(4) .dot{transition-delay:1.7s}.road li:nth-child(5) .dot{transition-delay:2.2s}
+.road b{display:block;font-size:16px}
+.road span{display:block;color:#a9b8cb;font-size:14px;margin-top:6px;line-height:1.45}
+@media(max-width:820px){.road{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:40px}.road::before,.road::after{left:27px;right:auto;top:6px;bottom:6px;width:4px;height:auto}.road::after{height:0;transition:height 2.2s ease .2s}.road.in::after{width:4px;height:calc(100% - 12px)}.road li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:16px;text-align:left;align-items:center}.road .dot{margin:0}}
+
+/* faixa 2027 */
+.tax{background:linear-gradient(90deg,var(--or),#f7a24b);color:var(--navy)}
+.tax .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:22px;align-items:center;padding-top:28px;padding-bottom:28px}
+.tax-ic{width:56px;height:56px;border-radius:14px;background:var(--navy);display:grid;place-items:center}
+.tax-ic svg{width:28px;height:28px;stroke:var(--or);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:nudge 3s ease-in-out infinite}
+@keyframes nudge{50%{transform:rotate(-8deg) scale(1.08)}}
+.tax b{font-size:20px;display:block}
+.tax p{font-size:15.5px;margin-top:4px}
+.tax .btn{background:var(--navy);color:#fff}
+.tax .btn:hover{background:var(--navy2)}
+@media(max-width:820px){.tax .wrap{grid-template-columns:minmax(0,1fr)}.tax-ic{display:none}}
+
+/* formulário */
+.msg{max-width:720px;margin:34px auto 0;text-align:left;background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:24px}
+.msg-t{font-weight:700;font-size:18px;margin-bottom:14px}
+.msg .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.msg label{display:grid;gap:6px;font-size:14px;color:#c9d4e2}
+.msg input,.msg select{font:inherit;font-size:16px;min-height:46px;border-radius:10px;border:1.5px solid #ffffff33;background:#0a1830;color:#fff;padding:0 12px}
+.msg input::placeholder{color:#7d91aa}
+.msg input:focus,.msg select:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px #f28c2840}
+.wa-btn{width:100%;cursor:pointer;font:inherit;font-weight:700;margin-top:4px}
+.msg-n{color:#8a9bb2;font-size:13px;margin-top:10px}
+@media(max-width:600px){.msg .row{grid-template-columns:minmax(0,1fr)}}
+
+/* botão flutuante */
+.fab{position:fixed;right:18px;bottom:18px;z-index:9;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 28px #0006;opacity:0;transform:scale(.4);transition:opacity .4s,transform .4s;pointer-events:none}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab svg{width:32px;height:32px}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;animation:ring 2.4s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 #25d36699}100%{box-shadow:0 0 0 18px #25d36600}}
+.fab:hover{transform:scale(1.08)}
+
 /* animações */
 .hero .wrap>div:first-child>*{animation:up .7s both}
 .hero h1{animation-delay:.05s}.lead{animation-delay:.18s!important}.offer{animation-delay:.3s!important}.ctas{animation-delay:.42s!important}.proof{animation-delay:.54s!important}
@@ -174,6 +237,7 @@ header.scrolled{box-shadow:0 6px 24px #0007}
     <a class="brand" href="#topo" aria-label="Refecta Oficina, início"><img src="data:image/png;base64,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" alt="" width="34" height="34">Refecta <b>Oficina</b></a>
     <nav aria-label="Seções">
       <a href="#recursos">Recursos</a>
+      <a href="#jornada">Como funciona</a>
       <a href="#como-comecar">Como começar</a>
       <a href="#perguntas">Perguntas</a>
       <a href="#contato">Contato</a>
@@ -220,6 +284,14 @@ header.scrolled{box-shadow:0 6px 24px #0007}
   </div>
 </div>
 
+<section class="pain" id="dores">
+  <div class="wrap">
+    <p class="kicker rv">Reconhece alguma?</p>
+    <h2 class="rv">O dia a dia que a gente tira das suas costas</h2>
+    <div class="pains" id="pains"></div>
+  </div>
+</section>
+
 <section id="recursos">
   <div class="wrap">
     <p class="kicker rv">Recursos</p>
@@ -228,6 +300,23 @@ header.scrolled{box-shadow:0 6px 24px #0007}
     <div class="grid" id="cards"></div>
   </div>
 </section>
+
+<section class="trip" id="jornada">
+  <div class="wrap">
+    <p class="kicker rv">Do portão à nota</p>
+    <h2 class="rv">Um carro, um caminho só</h2>
+    <p class="intro rv">Tudo o que acontece com o carro fica registrado na mesma ordem de serviço. Ninguém precisa perguntar em que pé está.</p>
+    <ol class="road" id="road"></ol>
+  </div>
+</section>
+
+<div class="tax">
+  <div class="wrap">
+    <div class="tax-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13l2 2 4-4"/></svg></div>
+    <div><b class="rv">A nota fiscal de serviço muda em 2027.</b><p class="rv">Com a reforma tributária, a NFS-e passa a levar os campos de IBS e CBS. Na Refecta Oficina isso já está pronto, e a nota continua saindo direto da OS.</p></div>
+    <a class="btn wa" href="#contato">Quero ver como fica</a>
+  </div>
+</div>
 
 <section class="how" id="como-comecar">
   <div class="wrap">
@@ -264,6 +353,27 @@ header.scrolled{box-shadow:0 6px 24px #0007}
   <div class="wrap">
     <h2 class="rv">Quer ver a Refecta Oficina funcionando na sua oficina?</h2>
     <p class="intro rv">Mande uma mensagem e a gente marca uma demonstração online de 20 minutos, no horário que for melhor para você.</p>
+    <form class="msg rv" id="msg" autocomplete="on">
+      <p class="msg-t">Monte sua mensagem e envie pelo WhatsApp</p>
+      <div class="row">
+        <label>Seu nome<input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar"></label>
+        <label>Nome da oficina<input id="f-oficina" name="oficina" autocomplete="organization" placeholder="Ex.: Auto Center do Bairro"></label>
+      </div>
+      <div class="row">
+        <label>Cidade<input id="f-cidade" name="cidade" autocomplete="address-level2" placeholder="Ex.: Campinas"></label>
+        <label>Como controla a oficina hoje
+          <select id="f-hoje" name="hoje">
+            <option value="">Escolha uma opção</option>
+            <option>No caderno ou no papel</option>
+            <option>Em planilha</option>
+            <option>Pelo WhatsApp</option>
+            <option>Já uso outro sistema</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn wa-btn" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Enviar pelo WhatsApp</button>
+      <p class="msg-n">Nada é enviado por este site: o botão abre o WhatsApp com a mensagem pronta, e você decide se manda.</p>
+    </form>
     <div class="ctas">
       <a class="btn wa" id="wa-main" href="https://wa.me/5519995267199" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>Chamar no WhatsApp</a>
       <a class="btn ghost" href="https://www.linkedin.com/company/oficinaerp" target="_blank" rel="noopener">Seguir no LinkedIn</a>
@@ -280,6 +390,8 @@ header.scrolled{box-shadow:0 6px 24px #0007}
     <span class="sp">Sistema de gestão para oficinas mecânicas e auto elétricas</span>
   </div>
 </footer>
+
+<a class="fab wa" href="#contato" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></a>
 
 <script>
 {
@@ -305,12 +417,41 @@ header.scrolled{box-shadow:0 6px 24px #0007}
   document.getElementById('cards').innerHTML = cards.map(([k,t,d,hl]) =>
     `<div class="card rv${hl?' hl':''}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg></div><h3>${t}</h3><p>${d}</p></div>`).join('');
 
+
+  const pains = [
+    ['Orçamento escrito no papel que some na bancada','Orçamento na OS, aprovado pelo cliente e guardado'],
+    ['"Essa peça tem no estoque?" e ninguém sabe','Peça reservada pela OS e estoque sempre certo'],
+    ['Fim do mês sem saber quanto falta receber','Recebimentos e parcelas ligados a cada OS'],
+    ['Nota fiscal feita correndo na última hora','NFS-e emitida direto da OS, já pronta para 2027'],
+    ['Contadora cobrando os papéis do mês','Pacote do mês sai pronto para ela'],
+    ['Cliente ligando para saber se o carro está pronto','Cada etapa registrada na OS, e a equipe sabe em que pé está']
+  ];
+  document.getElementById('pains').innerHTML = pains.map(([p,f]) => `<div class="pi rv"><s>${p}</s><b>${f}</b></div>`).join('');
+
+  const rd = {
+    rec:'<path d="M3 13l2-5h14l2 5v5H3z"/><circle cx="7.5" cy="16" r="1.5"/><circle cx="16.5" cy="16" r="1.5"/>',
+    orc:'<path d="M9 4h6v3H9zM7 5H5v15h14V5h-2"/><path d="M8 12h8M8 16h5"/>',
+    ok:'<path d="M20 6 9 17l-5-5"/>',
+    exe:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+    nf:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13l2 2 4-4"/>'
+  };
+  const road = [
+    ['rec','Recepção','O carro chega e a OS é aberta com a placa e o problema relatado.'],
+    ['orc','Orçamento','Peças do estoque e mão de obra entram no orçamento.'],
+    ['ok','Aprovação','O cliente aprova e as peças ficam reservadas.'],
+    ['exe','Execução','A equipe trabalha e a OS mostra em que etapa o carro está.'],
+    ['nf','Entrega e nota','O pagamento entra no financeiro e a nota sai da própria OS.']
+  ];
+  document.getElementById('road').innerHTML = road.map(([k,t,d]) => `<li><div class="dot"><svg viewBox="0 0 24 24" aria-hidden="true">${rd[k]}</svg></div><div><b>${t}</b><span>${d}</span></div></li>`).join('');
+  document.getElementById('road').classList.add('rv-road');
   const ok = '<svg class="ok" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="14" fill="#f28c28"/><path d="m8.5 14.5 3.5 3.5 7.5-8" stroke="#0e2038" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const why = [
     ['Servidor próprio para cada oficina','Os dados da sua oficina não ficam misturados com os de ninguém.'],
     ['Backup todo dia','Uma cópia de segurança é feita diariamente, sem você precisar lembrar.'],
     ['Os dados são seus','Sem fidelidade, e se quiser sair, leva tudo exportado.'],
-    ['Suporte de quem está em Campinas','Gente que conhece a rotina de oficina e fala a sua língua.']
+    ['Suporte de quem está em Campinas','Gente que conhece a rotina de oficina e fala a sua língua.'],
+    ['Implantação por nossa conta','A gente prepara o sistema e importa os dados que você já tem, sem cobrar por isso.'],
+    ['Sem cartão para começar','Os 3 primeiros meses são grátis e você não precisa cadastrar cartão nenhum.']
   ];
   document.getElementById('why').innerHTML = why.map(([b,s]) => `<li class="rv">${ok}<div><b>${b}</b><span>${s}</span></div></li>`).join('');
 
@@ -319,14 +460,18 @@ header.scrolled{box-shadow:0 6px 24px #0007}
     ['A nota fiscal de serviço funciona na minha cidade?','Hoje a NFS-e está pronta para oficinas de Campinas. Se a sua oficina é de outra cidade da região, fale com a gente que a gente vê o que falta para atender você.'],
     ['Serve para qualquer regime de imposto?','Por enquanto o sistema atende oficinas do Simples Nacional, que é o caso da maioria das oficinas pequenas e médias.'],
     ['Preciso instalar alguma coisa?','A gente prepara o servidor da sua oficina e cuida das atualizações. A sua equipe usa o sistema pelo navegador.'],
-    ['Minha equipe vai conseguir usar?','O sistema foi feito junto com uma oficina de verdade, e a Talia, a assistente, explica cada tela em português. Na implantação a gente acompanha os primeiros dias por vídeo.']
+    ['Minha equipe vai conseguir usar?','O sistema foi feito junto com uma oficina de verdade, e a Talia, a assistente, explica cada tela em português. Na implantação a gente acompanha os primeiros dias por vídeo.'],
+    ['Consigo trazer os dados que eu já tenho?','Sim. A importação dos seus dados está incluída na implantação. Na demonstração a gente vê com você o que dá para trazer.'],
+    ['E se eu quiser cancelar?','Não tem fidelidade nem multa. Se não servir, você sai quando quiser e leva os seus dados com você.'],
+    ['Meus dados ficam seguros?','Cada oficina tem o seu próprio servidor, separado das outras, com cópia de segurança feita todos os dias.'],
+    ['Minha contadora consegue receber as notas?','Sim. Todo mês o sistema monta um pacote com as notas e as vendas, pronto para mandar para ela.']
   ];
   document.getElementById('qa').innerHTML = qa.map(([q,a]) => `<details class="rv"><summary>${q}</summary><p>${a}</p></details>`).join('');
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
   document.querySelectorAll('.rv').forEach(el => {
     const sib = [...el.parentElement.children].filter(c => c.classList.contains('rv'));
     const i = sib.indexOf(el);
-    if (el.matches('.card,.step,li,details')) el.style.transitionDelay = (i * 90) + 'ms';
+    if (el.matches('.card,.step,li,details,.pi')) el.style.transitionDelay = (i * 90) + 'ms';
     io.observe(el);
   });
   const hd = document.querySelector('header');
@@ -341,7 +486,31 @@ header.scrolled{box-shadow:0 6px 24px #0007}
     el.textContent = '0'; requestAnimationFrame(step);
   }), {threshold:.6});
   document.querySelectorAll('.cnt').forEach(el => cio.observe(el));
+  const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), {threshold:.35});
+  document.querySelectorAll('.road').forEach(el => rio.observe(el));
+
+  const fab = document.querySelector('.fab');
+  const ct = document.getElementById('contato');
+  let ctIn = false;
+  new IntersectionObserver(es => { ctIn = es[0].isIntersecting; tf(); }, {threshold:.1}).observe(ct);
+  const tf = () => fab.classList.toggle('on', scrollY > 500 && !ctIn);
+  addEventListener('scroll', tf, {passive:true}); tf();
+
+  document.getElementById('msg').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    let t = 'Olá! Vi o site da Refecta Oficina e quero marcar uma demonstração online.';
+    if (v('f-nome')) t += '\nMeu nome: ' + v('f-nome');
+    if (v('f-oficina')) t += '\nOficina: ' + v('f-oficina');
+    if (v('f-cidade')) t += '\nCidade: ' + v('f-cidade');
+    if (v('f-hoje')) t += '\nHoje controlo a oficina: ' + v('f-hoje').toLowerCase();
+    const a = document.createElement('a');
+    a.href = 'https://wa.me/5519995267199?text=' + encodeURIComponent(t);
+    a.target = '_blank'; a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
